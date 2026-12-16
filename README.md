@@ -2,6 +2,10 @@
 
 SHAP is a multimodal AI workspace that brings conversational AI, creative media tools, persistent workspaces, and configurable agent workflows into one application.
 
+![SHAP system overview](docs/shap-architecture.svg)
+
+*This diagram summarizes the documented application structure; it is not a live runtime trace.*
+
 ## Product capabilities
 
 - Persistent conversations and streaming AI responses.
@@ -29,13 +33,13 @@ Provider credentials and database access are handled in server-only modules. The
 
 ## Repository map
 
-- app/ — Next.js application routes and UI.
-- lib/server/ — server-side providers, persistence, authentication, assets, and agent runtime.
-- database/postgres/migrations/ — ordered PostgreSQL schema migrations.
-- scripts/ — migration and contract-test scripts.
-- backend/reference/ — retained Python research/reference material; it is not loaded into the Vercel Node.js runtime.
-- DESIGN.md — visual system and interface guidance.
-- docs/ — deployment and engineering documentation.
+- `app/` — Next.js application routes and UI.
+- `lib/server/` — providers, persistence, authentication, assets, and agent runtime.
+- `database/postgres/migrations/` — ordered PostgreSQL schema migrations.
+- `scripts/` — migration and contract-test scripts.
+- `backend/reference/` — retained Python research/reference material; it is not loaded into the Vercel Node.js runtime.
+- `DESIGN.md` — visual system and interface guidance.
+- `docs/` — API contracts, architecture, agent runtime, and deployment notes.
 
 ## Local development
 
@@ -48,15 +52,15 @@ npm run db:migrate
 npm run dev
 ```
 
-On Windows PowerShell, use:
+On Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-Configure the required values in .env.local using your own provider accounts. Never commit .env.local or real credentials.
+Set the required values in `.env.local` using your own provider accounts. Never commit real credentials.
 
-## Validation commands
+## Validation
 
 ```bash
 npm test
@@ -65,15 +69,13 @@ npm run lint
 npm run build
 ```
 
-The vercel-build script runs database migrations before the Next.js production build. Keep this build lifecycle intact when deploying.
-
 ## Deployment
 
-SHAP is structured for deployment as a single Vercel project with Neon PostgreSQL, the configured AI providers, private Vercel Blob storage, and Vercel Queues. Use docs/VERCEL-ENVIRONMENT-VARIABLES.md and the deployment guidance in this repository as the source of truth for configuring the connected project.
+The application is structured for a Vercel deployment with Neon PostgreSQL, configured AI providers, private Vercel Blob storage, and Vercel Queues. Use the deployment documentation in this repository when configuring the connected project.
 
 ## Scope
 
-The current product focuses on chat, image and audio workflows, workspaces, assets, and agent execution. Do not represent video/3D generation, arbitrary code execution, full-duplex real-time voice, or complete Sentinel policy orchestration as shipped features unless they are implemented and enabled in the current release.
+Describe only features that are implemented and enabled in the current release. Do not present video/3D generation, arbitrary code execution, full-duplex real-time voice, or complete Sentinel policy orchestration as shipped features unless they are available in the deployed application.
 
 ## License
 
