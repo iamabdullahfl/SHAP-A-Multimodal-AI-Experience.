@@ -1,0 +1,40 @@
+{
+  "name": "shap-platform",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "vercel:dev": "vercel dev",
+    "test": "node scripts/test-postgres-migrations.cjs && node scripts/test-postgres-query-compat.cjs && node scripts/test-provider-contracts.cjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "vercel-build": "npm run db:migrate && next build"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "@vercel/blob": "^2.3.0",
+    "sharp": "^0.34.5",
+    "@vercel/queue": "^0.11.1",
+    "pg": "^8.16.3",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^5.8.3",
+    "@types/pg": "^8.15.5"
+  }
+}
