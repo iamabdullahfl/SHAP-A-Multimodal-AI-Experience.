@@ -2,10 +2,6 @@
 
 SHAP is a multimodal AI workspace that brings conversational AI, creative media tools, persistent workspaces, and configurable agent workflows into one application.
 
-![SHAP system overview](docs/shap-architecture.svg)
-
-*This diagram summarizes the documented application structure; it is not a live runtime trace.*
-
 ## Product capabilities
 
 - Persistent conversations and streaming AI responses.
